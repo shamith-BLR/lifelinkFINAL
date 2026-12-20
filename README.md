@@ -1,38 +1,30 @@
-# LifeLink - Blood Donor Finder (React + Vite + Leaflet/OpenStreetMap)
+# LifeLink
 
-## Run it
+LifeLink is a Vite + React blood donor discovery and request coordination demo.
+
+## Run locally
+
 ```bash
 npm install
-npm run dev          # http://localhost:5173
+npm run dev
 ```
 
-Optional backend:
+## Production build
+
 ```bash
-cd backend
-python -m venv .venv && .venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+npm run build
+npm run preview
 ```
 
-## Structure
-- `src/pages` - one file per screen (Home, FindDonors, RequestBlood, RequestStatus, DonorRegister, BloodBanks, Moderator)
-- `src/components/MapView.jsx` - the OpenStreetMap module
-- `src/lib/matching.js` - group / radius / availability / freshness logic
-- `src/lib/store.jsx` - in-browser data store (swap for API calls later)
-- `src/data` - sample donors, blood banks, areas (SAMPLE DATA ONLY)
-- `backend` - optional FastAPI service
+The repository is configured for Vercel deployment. Connect the GitHub repository to Vercel and use the default Vite settings (build command `npm run build`, output directory `dist`).
 
-All donor data is fictional. Matching is not medical clearance.
+## Recent UI update
 
+- Refined the interface with a professional multi-shade red palette and Google Sans / Inter typography.
+- Added smooth route-entry transitions, refined button feedback and responsive layouts.
+- Added a moderator dashboard with a fanned moderator avatar group, focus-stage overview metrics, depth-styled community carousel, resolve-action toast notifications and sample report/request records.
+- Moderator sample records are fictional demonstration data, not live or verified cases. Use the dashboard reset action to restore the sample set.
 
-## Deploy to GitHub Pages
+## Important demo note
 
-This project is configured for GitHub Pages using GitHub Actions. It uses relative Vite asset paths and hash-based routing, so page navigation and refreshes work on a repository URL such as `https://USERNAME.github.io/REPOSITORY/` as well as a custom domain.
-
-1. Push the project files to the repository's `main` or `master` branch.
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Open the **Actions** tab and wait for **Deploy LifeLink to GitHub Pages** to finish.
-5. Open the Pages URL shown in the workflow.
-
-Do not use the old **Deploy from a branch** option with the Vite source folder. GitHub Pages must publish the generated `dist` folder through the included workflow.
+The current frontend store uses browser `localStorage` so the demo can run without a backend. The moderator page is not an authenticated production admin panel. Add server-side authentication, authorization and verified data sources before deploying for real blood donation coordination.

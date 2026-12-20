@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -10,11 +10,13 @@ import BloodBanks from "./pages/BloodBanks.jsx";
 import Moderator from "./pages/Moderator.jsx";
 
 export default function App() {
+  const location = useLocation();
   return (
     <>
       <Navbar />
       <main className="container">
-        <Routes>
+        <div className="route-transition" key={location.pathname}>
+        <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/find" element={<FindDonors />} />
           <Route path="/request" element={<RequestBlood />} />
@@ -24,6 +26,7 @@ export default function App() {
           <Route path="/moderator" element={<Moderator />} />
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
+        </div>
       </main>
       <Footer />
     </>

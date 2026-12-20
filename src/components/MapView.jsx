@@ -7,6 +7,7 @@ import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 L.Icon.Default.mergeOptions({ iconUrl: markerIcon, iconRetinaUrl: markerIcon2x, shadowUrl: markerShadow });
+const bankPin = L.divIcon({ className: "bank-pin-wrap", html: '<span class="bank-pin"><span>✚</span></span>', iconSize: [34, 42], iconAnchor: [17, 39], popupAnchor: [0, -36] });
 
 function Recenter({ center, zoom }) {
   const map = useMap();
@@ -47,9 +48,9 @@ export default function MapView({ center, radiusKm, donors = [], banks = [], zoo
         </Circle>
       ))}
       {banks.map((b) => (
-        <Marker key={b.id} position={[b.lat, b.lng]}>
+        <Marker key={b.id} position={[b.lat, b.lng]} icon={bankPin}>
           <Popup>
-            <strong>{b.name}</strong><br />{b.area}<br />{b.hours}<br />{b.phone}
+            <strong>{b.name}</strong><br />{b.area}<br /><em>Approximate map location</em>{b.phone && <><br />{b.phone}</>}
           </Popup>
         </Marker>
       ))}

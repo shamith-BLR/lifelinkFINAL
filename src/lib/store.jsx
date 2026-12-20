@@ -12,8 +12,16 @@ const load = (key, fallback) => {
 
 export function StoreProvider({ children }) {
   const [donors, setDonors] = useState(() => load("ll_donors", SEED_DONORS));
-  const [requests, setRequests] = useState(() => load("ll_requests", []));
-  const [reports, setReports] = useState(() => load("ll_reports", []));
+  const [requests, setRequests] = useState(() => load("ll_requests", [
+    { id: "demo-r1", group: "O-", hospital: "Demo City Hospital", urgency: "Critical", status: "Open", createdAt: new Date(Date.now() - 35 * 60000).toISOString() },
+    { id: "demo-r2", group: "B+", hospital: "Northside Teaching Hospital (Demo)", urgency: "High", status: "Responses received", createdAt: new Date(Date.now() - 2 * 3600000).toISOString() },
+    { id: "demo-r3", group: "AB+", hospital: "Greenview Medical Centre (Demo)", urgency: "Normal", status: "Open", createdAt: new Date(Date.now() - 5 * 3600000).toISOString() },
+  ]));
+  const [reports, setReports] = useState(() => load("ll_reports", [
+    { id: "demo-p1", target: "Donor profile: Demo User 014", reason: "Incomplete contact information", at: new Date(Date.now() - 25 * 60000).toISOString(), resolved: false },
+    { id: "demo-p2", target: "Request: DEMO-RQ-208", reason: "Possible duplicate request", at: new Date(Date.now() - 90 * 60000).toISOString(), resolved: false },
+    { id: "demo-p3", target: "Community post: Demo Post 032", reason: "Needs moderator review", at: new Date(Date.now() - 26 * 3600000).toISOString(), resolved: true },
+  ]));
 
   useEffect(() => localStorage.setItem("ll_donors", JSON.stringify(donors)), [donors]);
   useEffect(() => localStorage.setItem("ll_requests", JSON.stringify(requests)), [requests]);

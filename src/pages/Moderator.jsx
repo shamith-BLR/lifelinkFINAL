@@ -5,7 +5,8 @@ export default function Moderator() {
   return (
     <>
       <h1>Moderator dashboard</h1>
-      <p className="muted">Demo view. In production this page must be protected by login and role checks.</p>
+      <p className="muted">All reports and requests shown here are fictional seeded records for the college demo. In production this page must be protected by login and role checks.</p>
+      <div className="demo-callout">Demo data only — these reports and requests do not represent real people, hospitals or incidents.</div>
       <h3>Reports ({reports.filter((r) => !r.resolved).length} open)</h3>
       <table>
         <thead><tr><th>Target</th><th>Reason</th><th>When</th><th>Status</th></tr></thead>
